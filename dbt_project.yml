@@ -1,0 +1,35 @@
+name: 'data_platform'
+version: '1.0.0'
+config-version: 2
+
+profile: 'data_platform'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+seeds:
+  data_platform:
+    +schema: seeds
+
+models:
+  data_platform:
+    bronze:
+      +schema: staging
+      +materialized: view
+    silver:
+      +schema: silver
+    gold:
+      +schema: gold
+      +materialized: table
+
+snapshots:
+  data_platform:
+    +schema: snapshots

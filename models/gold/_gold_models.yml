@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: dim_departments
+    description: Department dimension.
+    columns:
+      - name: department_id
+        data_tests: [unique, not_null]
+
+  - name: dim_customers
+    description: Customer dimension, enriched with region via seed_country_region_map.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+
+  - name: dim_products
+    description: Product dimension (current state).
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+
+  - name: dim_employees
+    description: SCD Type 2 employee dimension, sourced from snap_employees. One row per (employee_id, valid-time range); is_current marks the active row.
+    columns:
+      - name: employee_id
+        data_tests: [not_null]
+
+  - name: fct_orders
+    description: Order-header grain fact. employee_department_id is attributed point-in-time via the SCD2 dim_employees join.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+
+  - name: fct_order_items
+    description: Order-line grain fact.
+    columns:
+      - name: order_item_id
+        data_tests: [unique, not_null]
+      - name: product_id
+        data_tests:
+          - relationships:
+              to: ref('dim_products')
+              field: product_id
+
+  - name: gold_sales_kpis
+    description: Monthly revenue, order count, and average order value by customer region and segment.

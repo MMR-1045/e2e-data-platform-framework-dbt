@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: silver_departments
+    description: Current-state departments dimension.
+    columns:
+      - name: department_id
+        data_tests: [unique, not_null]
+
+  - name: silver_customers
+    description: Incrementally merged current-state customers (unique_key=customer_id, delete+insert on updated_at).
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+
+  - name: silver_products
+    description: Incrementally merged current-state products (unique_key=product_id, delete+insert on updated_at).
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+
+  - name: silver_orders
+    description: Incrementally merged current-state order headers, with an is_finalized business-rule flag.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+
+  - name: silver_order_items
+    description: Append-only order line items, incrementally appended by created_at.
+    columns:
+      - name: order_item_id
+        data_tests: [unique, not_null]
+
+  - name: silver_order_status_history
+    description: Deduplicated order status event log -- one row per (order_id, status), earliest occurrence kept.
+    columns:
+      - name: history_id
+        data_tests: [unique, not_null]
