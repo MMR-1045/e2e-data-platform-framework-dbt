@@ -19,5 +19,5 @@ select
 from {{ ref('stg_order_items') }}
 
 {% if is_incremental() %}
-where created_at > (select coalesce(max(created_at), '1900-01-01') from {{ this }})
+    where created_at > (select coalesce(max(created_at), '1900-01-01') from {{ this }})
 {% endif %}

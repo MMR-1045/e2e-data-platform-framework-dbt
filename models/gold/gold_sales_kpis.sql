@@ -11,6 +11,7 @@ select
         avg(f.total_amount) filter (where f.order_status = 'delivered'),
         2
     ) as avg_order_value
-from {{ ref('fct_orders') }} f
-join {{ ref('dim_customers') }} c on c.customer_id = f.customer_id
+from {{ ref('fct_orders') }} as f
+inner join {{ ref('dim_customers') }} as c
+    on c.customer_id = f.customer_id
 group by 1, 2, 3

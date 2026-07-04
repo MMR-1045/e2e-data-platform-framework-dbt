@@ -12,12 +12,12 @@ select
     customer_id,
     employee_id,
     order_status,
-    order_status in ('delivered', 'cancelled') as is_finalized,
     order_date,
     total_amount,
-    updated_at
+    updated_at,
+    order_status in ('delivered', 'cancelled') as is_finalized
 from {{ ref('stg_orders') }}
 
 {% if is_incremental() %}
-where updated_at > (select coalesce(max(updated_at), '1900-01-01') from {{ this }})
+    where updated_at > (select coalesce(max(updated_at), '1900-01-01') from {{ this }})
 {% endif %}

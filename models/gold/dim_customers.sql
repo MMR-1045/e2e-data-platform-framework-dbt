@@ -8,8 +8,8 @@ select
     c.address_line1,
     c.city,
     c.country,
-    coalesce(r.region, 'Unknown') as region,
-    c.customer_segment
-from {{ ref('silver_customers') }} c
-left join {{ ref('seed_country_region_map') }} r
+    c.customer_segment,
+    coalesce(r.region, 'Unknown') as region
+from {{ ref('silver_customers') }} as c
+left join {{ ref('seed_country_region_map') }} as r
     on c.country = r.country
